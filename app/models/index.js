@@ -34,8 +34,12 @@ db.sequelize = sequelize;
 
 // Registramos el modelo de cliente en el objeto db
 db.clientes = require("./cliente.model.js")(sequelize, Sequelize);
+db.tutoriales = require("./tutorial.model.js")(sequelize, Sequelize);
+db.proveedores = require("./proveedor.model.js")(sequelize, Sequelize);
+db.productos = require("./producto.model.js")(sequelize, Sequelize);
 
-// Aquí puedes seguir registrando otros modelos de forma similar
-// Ejemplo: db.productos = require("./producto.model.js")(sequelize, Sequelize);
+// Asociación: un Proveedor tiene muchos Productos, y un Producto pertenece a un Proveedor
+db.proveedores.hasMany(db.productos, { as: "productos", foreignKey: "proveedorId" });
+db.productos.belongsTo(db.proveedores, { as: "proveedor", foreignKey: "proveedorId" });
 
 module.exports = db;

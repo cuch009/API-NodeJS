@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
@@ -29,8 +31,9 @@ app.get("/", (req, res) => {
 });
 
 require("./app/routes/cliente.route")(app);
-// Si agregas más recursos (ej. tutorial), regístralos igual:
-// require("./app/routes/tutorial.route")(app);
+require("./app/routes/tutorial.routes")(app);
+require("./app/routes/producto.route")(app);
+require("./app/routes/proveedor.route")(app);
 
 // Set port, listen for requests
 const PORT = process.env.PORT || 8081;

@@ -1,9 +1,9 @@
 module.exports = {
-  HOST: "ep-misty-math-at1jrn8d-pooler.c-9.us-east-1.aws.neon.tech",
-  USER: "neondb_owner",
-  PASSWORD: "npg_NYBJ1SGcyZt7",
-  DB: "neondb",
-  dialect: "postgres",
+  HOST: process.env.DB_HOST,
+  USER: process.env.DB_USER,
+  PASSWORD: process.env.DB_PASSWORD,
+  DB: process.env.DB_NAME,
+  dialect: process.env.DB_DIALECT || "postgres",
   pool: {
     max: 5,
     min: 0,
